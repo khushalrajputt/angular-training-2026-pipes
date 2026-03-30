@@ -1,0 +1,51 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">5–6) Creating a Custom Pipe + Parameterized Custom Pipe</h2>
+
+    <p class="mb-3">
+      Custom pipes are useful when you want the same transformation in multiple templates. Here we implement a
+      <strong>truncate</strong> pipe.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3 bg-light">
+          <div class="fw-semibold mb-2">Raw text</div>
+          <div class="small">{{ bio }}</div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3">
+          <div class="fw-semibold mb-2">Truncated output (with parameters)</div>
+
+          <div class="mb-3">
+            <label class="form-label">Limit</label>
+            <input class="form-control form-control-sm" type="number" [(ngModel)]="limit" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Suffix</label>
+            <input class="form-control form-control-sm" type="text" [(ngModel)]="suffix" />
+          </div>
+
+          <div class="demo-kv">
+            <div class="k">Template</div>
+            <div class="v">
+              <code class="demo-code">{{ '{' }}{{ "bio | truncate:limit:suffix" }}{{ '}' }}</code>
+            </div>
+
+            <div class="k">Output</div>
+            <div class="v">{{ bio | truncate: limit : suffix }}</div>
+          </div>
+
+          <div class="mt-3 small text-muted">
+            Structure: <code class="demo-code">@Pipe</code> + a class implementing
+            <code class="demo-code">PipeTransform</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

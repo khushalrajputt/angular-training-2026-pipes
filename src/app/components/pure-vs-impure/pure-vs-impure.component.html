@@ -1,0 +1,102 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">7) Pure vs Impure Pipes</h2>
+
+    <p class="mb-3">
+      This demo uses two pipes that <strong>console.log</strong> when Angular calls them. It makes the difference between
+      <strong>pure</strong> and <strong>impure</strong> pipes very obvious.
+    </p>
+
+    <div class="row g-3 align-items-start">
+      <div class="col-12 col-xl-4">
+        <div class="border rounded p-3 bg-light">
+          <div class="fw-semibold mb-2">How to observe the difference</div>
+
+          <ol class="mb-3 small">
+            <li>Open the browser DevTools Console.</li>
+            <li>Wait ~2–3 seconds and observe logs from the <strong>impure</strong> pipe.</li>
+            <li>Click the button below to force a <strong>pure</strong> pipe re-run (by changing its parameter).</li>
+          </ol>
+
+          <button class="btn btn-sm btn-outline-primary" type="button" (click)="togglePureLabel()">
+            Change pure pipe parameter
+          </button>
+
+          <div class="mt-3 small text-muted">
+            The value stays stable; only the pure pipe parameter changes when you click.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-xl-8">
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="border rounded p-3">
+              <div class="fw-semibold mb-2">
+                Pure pipe
+                <span class="badge text-bg-secondary ms-2">pure: true (default)</span>
+              </div>
+
+              <div class="small text-muted mb-2">
+                Template:
+                <code class="demo-code">{{ '{' }}{{ "stableValue | logPure:labelPure" }}{{ '}' }}</code>
+              </div>
+
+              <div class="demo-kv">
+                <div class="k">Stable input</div>
+                <div class="v">{{ stableValue }}</div>
+
+                <div class="k">Parameter</div>
+                <div class="v">{{ labelPure }}</div>
+
+                <div class="k">Output</div>
+                <div class="v">{{ stableValue | logPure:labelPure }}</div>
+              </div>
+
+              <div class="alert alert-light mt-3 mb-0">
+                Pure pipes <strong>do not re-run</strong> unless an input reference changes.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="border rounded p-3">
+              <div class="fw-semibold mb-2">
+                Impure pipe
+                <span class="badge text-bg-warning ms-2">pure: false</span>
+              </div>
+
+              <div class="small text-muted mb-2">
+                Template:
+                <code class="demo-code">{{ '{' }}{{ "stableValue | logImpure:labelImpure" }}{{ '}' }}</code>
+              </div>
+
+              <div class="demo-kv">
+                <div class="k">Stable input</div>
+                <div class="v">{{ stableValue }}</div>
+
+                <div class="k">Parameter</div>
+                <div class="v">{{ labelImpure }}</div>
+
+                <div class="k">Output</div>
+                <div class="v">{{ stableValue | logImpure:labelImpure }}</div>
+              </div>
+
+              <div class="alert alert-warning mt-3 mb-0">
+                Impure pipes run on <strong>every change detection</strong> cycle. Avoid heavy work here.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="alert alert-info mb-0">
+          <strong>Observation:</strong> impure pipes are invoked frequently. If they do heavy work (filtering, sorting,
+          HTTP calls, complex loops), UI performance can degrade quickly.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

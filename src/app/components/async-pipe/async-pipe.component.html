@@ -1,0 +1,49 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">8) Async Pipe (Observables)</h2>
+
+    <p class="mb-3">
+      The <strong>async</strong> pipe subscribes to an Observable and automatically updates the UI. It also handles
+      unsubscribe when the view is destroyed.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3">
+          <div class="fw-semibold mb-2">Live clock (emits every 1s)</div>
+
+          <div class="demo-kv">
+            <div class="k">Template</div>
+            <div class="v">
+              <code class="demo-code">{{ '{' }}{{ "now$ | async | date:'mediumTime'" }}{{ '}' }}</code>
+            </div>
+
+            <div class="k">Output</div>
+            <div class="v">{{ now$ | async | date: 'mediumTime' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3">
+          <div class="fw-semibold mb-2">“Server updates” stream</div>
+
+          <div class="demo-kv">
+            <div class="k">Template</div>
+            <div class="v">
+              <code class="demo-code">{{ '{' }}{{ "quote$ | async" }}{{ '}' }}</code>
+            </div>
+
+            <div class="k">Output</div>
+            <div class="v">{{ quote$ | async }}</div>
+          </div>
+
+          <div class="mt-3 small text-muted">
+            No <code class="demo-code">subscribe()</code> in the component = fewer memory leaks.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

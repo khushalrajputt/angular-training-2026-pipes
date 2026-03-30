@@ -1,0 +1,44 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">4) Chaining Multiple Pipes</h2>
+
+    <div class="row g-3">
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3">
+          <div class="fw-semibold mb-2">Example A: uppercase + slice</div>
+          <div class="demo-kv">
+            <div class="k">Raw</div>
+            <div class="v">{{ message }}</div>
+
+            <div class="k">Template</div>
+            <div class="v">
+              <code class="demo-code">{{ '{' }}{{ "message | uppercase | slice:0:14" }}{{ '}' }}</code>
+            </div>
+
+            <div class="k">Output</div>
+            <div class="v">{{ message | uppercase | slice: 0 : 14 }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3">
+          <div class="fw-semibold mb-2">Example B: date + uppercase</div>
+          <div class="demo-kv">
+            <div class="k">Raw</div>
+            <div class="v">{{ user.joinedAt }}</div>
+
+            <div class="k">Template</div>
+            <div class="v">
+              <code class="demo-code">{{ '{' }}{{ "user.joinedAt | date:'fullDate' | uppercase" }}{{ '}' }}</code>
+            </div>
+
+            <div class="k">Output</div>
+            <div class="v">{{ user.joinedAt | date: 'fullDate' | uppercase }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

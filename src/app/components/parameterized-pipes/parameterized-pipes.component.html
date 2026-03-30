@@ -1,0 +1,78 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">3) Parameterized Pipes</h2>
+
+    <div class="row g-3 align-items-start">
+      <div class="col-12 col-lg-5">
+        <div class="border rounded p-3 bg-light">
+          <div class="fw-semibold mb-2">Try changing parameters</div>
+
+          <div class="mb-3">
+            <label class="form-label">Date format</label>
+            <select class="form-select form-select-sm" [(ngModel)]="selectedDateFormat">
+              <option value="short">short</option>
+              <option value="medium">medium</option>
+              <option value="fullDate">fullDate</option>
+              <option value="mediumTime">mediumTime</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Currency code</label>
+            <select class="form-select form-select-sm" [(ngModel)]="selectedCurrency">
+              @for (code of currencyCodes; track code) {
+                <option [value]="code">{{ code }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="small text-muted">
+            Parameters let you control formatting without changing the underlying value.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="demo-kv border rounded p-3">
+          <div class="k">Raw date</div>
+          <div class="v">{{ user.joinedAt }}</div>
+
+          <div class="k">Date (with param)</div>
+          <div class="v">{{ user.joinedAt | date: dateFormats[selectedDateFormat] }}</div>
+
+          <div class="k">Template</div>
+          <div class="v">
+            <code class="demo-code">{{ '{' }}{{ "user.joinedAt | date: '" + dateFormats[selectedDateFormat] + "'" }}{{ '}' }}</code>
+          </div>
+
+          <hr class="my-3" style="grid-column: 1 / -1" />
+
+          <div class="k">Raw salary</div>
+          <div class="v">{{ user.monthlySalary }}</div>
+
+          <div class="k">Currency (with code)</div>
+          <div class="v">{{ user.monthlySalary | currency: selectedCurrency }}</div>
+
+          <div class="k">Template</div>
+          <div class="v">
+            <code class="demo-code">{{ '{' }}{{ "user.monthlySalary | currency: '" + selectedCurrency + "'" }}{{ '}' }}</code>
+          </div>
+
+          <hr class="my-3" style="grid-column: 1 / -1" />
+
+          <div class="k">Raw completion</div>
+          <div class="v">{{ user.completionRate }}</div>
+
+          <div class="k">Percent (digits)</div>
+          <div class="v">{{ user.completionRate | percent: '1.0-2' }}</div>
+
+          <div class="k">Template</div>
+          <div class="v">
+            <code class="demo-code">{{ '{' }}{{ "user.completionRate | percent: '1.0-2'" }}{{ '}' }}</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

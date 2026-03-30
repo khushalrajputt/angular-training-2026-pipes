@@ -1,0 +1,54 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">2) Using Built-in Pipes</h2>
+
+    <div class="row g-3">
+      <div class="col-12">
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th style="width: 34%">Pipe</th>
+                <th style="width: 33%">Raw</th>
+                <th style="width: 33%">Transformed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge text-bg-secondary">date</span></td>
+                <td>{{ user.joinedAt }}</td>
+                <td>{{ user.joinedAt | date }}</td>
+              </tr>
+              <tr>
+                <td><span class="badge text-bg-secondary">uppercase</span></td>
+                <td>{{ user.fullName }}</td>
+                <td>{{ user.fullName | uppercase }}</td>
+              </tr>
+              <tr>
+                <td><span class="badge text-bg-secondary">lowercase</span></td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.email | lowercase }}</td>
+              </tr>
+              <tr>
+                <td><span class="badge text-bg-secondary">currency</span></td>
+                <td>{{ user.monthlySalary }}</td>
+                <td>{{ user.monthlySalary | currency }}</td>
+              </tr>
+              <tr>
+                <td><span class="badge text-bg-secondary">percent</span></td>
+                <td>{{ user.completionRate }}</td>
+                <td>{{ user.completionRate | percent }}</td>
+              </tr>
+              <tr>
+                <td><span class="badge text-bg-secondary">json</span></td>
+                <td><span class="text-muted">{{ user }}</span></td>
+                <td><pre class="mb-0"><code class="demo-code">{{ serverPayload | json }}</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

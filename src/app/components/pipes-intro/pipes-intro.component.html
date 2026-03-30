@@ -1,0 +1,41 @@
+<section class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">1) Introduction to Pipes</h2>
+
+    <p class="mb-3">
+      Pipes are a <strong>template feature</strong> used to transform data for display (formatting) without changing the
+      underlying value.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3 bg-light">
+          <div class="fw-semibold mb-2">Raw data (as JSON)</div>
+          <pre class="mb-0"><code class="demo-code">{{ raw | json }}</code></pre>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="border rounded p-3">
+          <div class="fw-semibold mb-2">Why pipes? (quick transformations)</div>
+
+          <div class="demo-kv">
+            <div class="k">Raw</div>
+            <div class="v">{{ raw.customerName }}</div>
+
+            <div class="k">Uppercase</div>
+            <div class="v">{{ raw.customerName | uppercase }}</div>
+
+            <div class="k">Lowercase</div>
+            <div class="v">{{ raw.customerName | lowercase }}</div>
+
+            <div class="k">Titlecase</div>
+            <div class="v">{{ raw.customerName | titlecase }}</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

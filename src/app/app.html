@@ -1,0 +1,25 @@
+<header class="page-header py-4 mb-4">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2">
+      <div>
+        <h1 class="h3 mb-1">{{ title() }}</h1>
+        <div class="text-muted">Angular 21 • Built-in pipes • Custom pipes • Pure vs Impure • Async pipe</div>
+      </div>
+      <div class="small text-muted">
+        Rule of thumb: keep pipes <strong>pure and fast</strong>; prefer services for heavy work.
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container pb-5">
+  <div class="d-grid gap-3">
+    <app-pipes-intro />
+    <app-built-in-pipes />
+    <app-parameterized-pipes />
+    <app-pipe-chaining />
+    <app-custom-pipes />
+    <app-pure-vs-impure />
+    <app-async-pipe />
+  </div>
+</main>

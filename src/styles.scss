@@ -1,0 +1,23 @@
+@use 'bootstrap/scss/bootstrap';
+
+body {
+  background: #f8f9fa;
+}
+
+code.demo-code {
+  font-size: 0.9rem;
+}
+
+.demo-kv {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.demo-kv > .k {
+  color: #6c757d;
+}
+
+.demo-kv > .v {
+  font-weight: 600;
+}
