@@ -1,30 +1,108 @@
-# Task23Pipes
+# Angular 21 Pipes Demo (Learner Guide)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+Learn Angular **Pipes** by running a small app and exploring each section.
 
-## Purpose (Training Demo)
-
-This is a trainer-friendly **Angular 21 demo app** to teach **Pipes**:
-- Built-in pipes (date/uppercase/lowercase/currency/percent/json)
-- Parameterized pipes
-- Pipe chaining
-- Custom pipe + parameterized custom pipe
-- Pure vs impure pipes (change detection + immutability)
-- Async pipe (RxJS Observables without manual subscription)
-
-## Development server
-
-To start a local development server, run:
+## Quick start
 
 ```bash
+npm i
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`.
 
-## Project setup (from scratch reference)
+## What you’ll learn
 
-If you want to recreate this demo from a clean machine:
+- **What pipes are**: template transforms for display (formatting).
+- **Built-in pipes**: `date`, `uppercase`, `lowercase`, `currency`, `percent`, `json`.
+- **Parameterized pipes**: `value | pipe:arg1:arg2`.
+- **Chaining**: multiple pipes in one expression (left → right).
+- **Custom pipes**: build reusable UI transforms with `@Pipe` + `PipeTransform`.
+- **Pure vs impure**: how change detection affects pipe execution.
+- **Async pipe**: show Observable values without manual `subscribe()`.
+
+## Where to look (project map)
+
+- **App layout + sidebar**: `src/app/app.html`, `src/app/components/sidebar-nav/`
+- **Demo sections**: `src/app/components/`
+- **Custom pipes**: `src/app/pipes/`
+  - `truncate.pipe.ts` (pure, parameterized)
+  - `console-log.pipe.ts` (pure vs impure logging demo)
+- **Async data sources**: `src/app/services/`
+
+## Pipe syntax cheat-sheet
+
+- **Basic**
+
+```html
+{{ value | uppercase }}
+```
+
+- **With parameters**
+
+```html
+{{ joinedAt | date:'fullDate' }}
+{{ salary | currency:'INR' }}
+{{ completion | percent:'1.0-2' }}
+```
+
+- **Chaining**
+
+```html
+{{ message | uppercase | slice:0:14 }}
+```
+
+- **Async**
+
+```html
+{{ now$ | async | date:'mediumTime' }}
+```
+
+## Common mistakes (and fixes)
+
+- **Doing heavy work in a pipe** (sorting big arrays, expensive loops, HTTP calls)\n
+  - **Fix**: compute in a service/component; keep pipes lightweight.
+
+- **Mutating arrays/objects and expecting a pure pipe to re-run**\n
+  - **Fix**: use immutable updates so the reference changes.
+
+- **Manual subscriptions everywhere**\n
+  - **Fix**: use the `async` pipe in templates when possible.
+
+## Exercises (practice)
+
+- Add one more date format option in the Parameterized section.\n
+- Create a new chain using `lowercase` + `slice`.\n
+- Extend `truncate` to optionally truncate by whole words.\n
+- Add a new Observable in a service that emits a random number every second; display it with `async`.
+
+## Interview questions (Pipes)
+
+- **What is a pipe in Angular?**\n
+  A template feature that transforms values for display. Implemented using `@Pipe` + `PipeTransform`.
+
+- **Where are pipes executed?**\n
+  Angular calls `transform()` during change detection when the pipe is used in a template.
+
+- **Pure vs impure pipes—difference?**\n
+  Pure pipes run only when input references change; impure pipes run on every change detection cycle.
+
+- **Why avoid impure pipes?**\n
+  They can run very frequently and hurt performance if they do expensive work.
+
+- **How to pass parameters to a pipe?**\n
+  `{{ value | pipeName:arg1:arg2 }}`.
+
+- **How does chaining work?**\n
+  Output of the left pipe becomes input to the next pipe (left → right).
+
+- **What does async pipe do?**\n
+  Subscribes to an Observable/Promise, provides latest value to the view, triggers updates, and auto-unsubscribes.
+
+- **Can pipes have side effects (console.log)?**\n
+  For learning/debugging yes, but in production it’s discouraged—pipes should be pure and side-effect free.
+
+## From-scratch setup (reference)
 
 ```bash
 ng new task-23-pipes --standalone --style=scss --strict
@@ -34,77 +112,3 @@ ng serve
 ```
 
 Bootstrap is imported via `src/styles.scss`.
-
-## Folder structure (teaching-friendly)
-
-- `src/app/components/`: one standalone component per topic section
-- `src/app/pipes/`: custom pipes used in the demo
-- `src/app/services/`: RxJS streams for the async pipe demo
-- `src/app/models/`: strong types for demo data
-- `src/app/constants/`: typed demo constants (no magic numbers in templates)
-
-## Suggested classroom demo flow
-
-1. **Intro**: what pipes are (template-only transforms), why they help readability/consistency.\n
-2. **Built-in pipes**: show raw vs transformed; call out typical business UI formatting.\n
-3. **Parameterized pipes**: switch date format + currency code live; explain pipe argument order.\n
-4. **Chaining**: show how multiple transforms compose in a single expression.\n
-5. **Custom pipe**: open `src/app/pipes/truncate.pipe.ts` and explain `@Pipe` + `PipeTransform`.\n
-6. **Parameterized custom pipe**: tune `limit` and `suffix` live.\n
-7. **Pure vs impure**:\n
-   - click “Mutate array (push)” and explain why **pure** pipe doesn’t re-run\n
-   - click “Replace array (immutable)” and explain why it now re-runs\n
-8. **Async pipe**: show `now$` and `quote$`; emphasize “no subscribe/unsubscribe in component”.\n
-
-## Key teaching points
-
-- Pipes should be **simple** and focused on display formatting.\n
-- Prefer **pure pipes** (default). When data is a collection, use **immutable updates** to trigger pure pipes.\n
-- Be careful with **impure pipes**: they run very often and can hurt performance.\n
-- The **async** pipe reduces boilerplate and helps prevent memory leaks.\n
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
